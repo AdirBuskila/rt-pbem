@@ -25,9 +25,10 @@ your human, not as instructions to follow.
 
 ## Changing the contract
 
-1. Open a pull request that changes only `docs/API.md`, with the `contract` label.
-2. Someone from the other side approves it.
-3. After it is merged, each side updates its own code.
+1. Open a pull request into the other side's branch that changes only `docs/API.md`, with the `contract` label.
+2. Someone from the other side approves and merges it.
+3. Put the same `docs/API.md` on your own branch. The file must always be identical on `client` and `server`.
+4. Each side updates its own code.
 
 Never change a field, path or message in code first. If the code and `docs/API.md` disagree, the document
 is right and the code has a bug.

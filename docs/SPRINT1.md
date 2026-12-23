@@ -6,7 +6,7 @@ Our checklist, summarized from Netanel's Sprint1.pdf.
 
 - [x] One student opens a shared repository
 - [ ] All members invited and joined (all four invited, waiting for them to accept)
-- [ ] `client` and `server` branches on GitHub
+- [x] `client` and `server` branches on GitHub
 - [ ] VS Code, Git, Node.js and a GitHub account
 - [ ] Learn: Git and pull requests, client/server, HTTP GET and POST, JSON, and why `.env` is never uploaded
 
