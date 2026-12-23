@@ -17,7 +17,7 @@ flowchart LR
   A[Bus cameras] --> B[AI process<br/>Python, OpenCV, YOLO]
   B --> C[Server<br/>Node.js, Express]
   C -- live alerts --> D[Control center<br/>React]
-  D -- operator response --> C
+  D -- response --> C
 ```
 
 ## Where it stands
