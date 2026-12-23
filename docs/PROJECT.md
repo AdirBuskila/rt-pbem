@@ -11,19 +11,22 @@ Moodle still lists the course under the old name, "AI Trafficjam Optimizer". The
 Cameras in and around a bus are analysed on the bus. Selected events become structured alerts with an
 image or short clip, and reach a control center in real time so an operator can respond.
 
-Camera video -> OpenCV + YOLO -> Event Engine -> FastAPI + MongoDB -> WebSocket -> React dashboard
+Camera video -> Python AI process (OpenCV + YOLO) -> Node.js server -> WebSocket -> React site
 
-## Stack set by the brief
+## Stack
 
-- Frontend: React, Vite, Axios, Tailwind / CSS
-- Backend: Python, FastAPI, Uvicorn, WebSocket, Pydantic, MongoDB
-- AI: OpenCV, YOLO. Edge device: NVIDIA Jetson Orin Nano or an alternative
+- Client: React, Vite, JavaScript only, Axios, Tailwind / CSS
+- Server: Node.js with Express, using `import` syntax. MongoDB comes from the project page
+- AI: a separate Python process with OpenCV and YOLO. Edge device: NVIDIA Jetson Orin Nano or an alternative
 - Tools: Postman, GitHub, VS Code
+
+The project page says the server is Python with FastAPI. Sprint 1 is newer and says Node.js with Express,
+so we follow sprint 1.
 
 ## Team
 
-- Frontend: Adir, Yuri
-- Backend: Ido, Arik, Amit
+- Client: Adir, Yuri
+- Server: Ido, Arik, Amit
 
 ## Deliverables
 
@@ -37,6 +40,6 @@ Camera video -> OpenCV + YOLO -> Event Engine -> FastAPI + MongoDB -> WebSocket 
 
 ## Still open
 
-- **Sprint1.pdf has not been read.** Check its tasks against what is built here.
-- The event types in `frontend/src/config/events.js` are a guess until then.
-- `docs/API.md` is a proposal the backend team has not agreed to yet.
+- Which events must be detected? The types in `client/src/config/events.js` are a guess.
+- `docs/API.md` is a proposal the server team has not agreed to yet.
+- How the Python AI process hands events to the Node.js server.

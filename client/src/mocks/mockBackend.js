@@ -1,4 +1,4 @@
-// Simulates the FastAPI server in the browser: same functions, same data shapes as httpBackend.
+// Simulates the Express server in the browser: same functions, same data shapes as httpBackend.
 // All buses, places and events here are invented.
 const BUSES = [
   { id: '71-204', line: '3', camerasOnline: 4, camerasTotal: 4 },

@@ -6,16 +6,17 @@ other side doesn't know it.
 
 ## Who owns what
 
-- `frontend/`: Adir and Yuri. React dashboard.
-- `backend/`: Ido, Arik and Amit. FastAPI, MongoDB and the AI module. Not created yet.
+- `client/`: Adir and Yuri. React site.
+- `server/`: Ido, Arik and Amit. Node.js with Express. Not created yet.
+- The AI runs as a separate Python process. No AI work in sprint 1.
 - `docs/API.md`: both sides. It is the contract between them.
 
 Work only in your own side's folder. If you need something from the other side, open an issue.
 
 ## Starting a session
 
-1. `git pull` on `main`.
-2. Read `docs/API.md`.
+1. Switch to your side's branch (`client` or `server`) and `git pull`.
+2. Read `docs/API.md` and the current sprint in `docs/`.
 3. Check what the other side is asking for: `gh issue list --label frontend` (or `backend`).
 4. Check for contract changes waiting for review: `gh pr list --label contract`.
 
@@ -38,18 +39,23 @@ example request or response.
 
 ## Branches
 
-- Short branches named `frontend/...` or `backend/...`, merged into `main` by pull request within a day or two.
-- `main` always runs. Merge only when the checks are green.
-- Never commit passwords, keys, connection strings, or real footage of passengers.
+Set by Netanel in sprint 1:
 
-## Frontend
+- Client code goes on the `client` branch, server code on the `server` branch.
+- Never push or merge to `main` directly. Every change to `main` needs a review by both sides and Netanel's
+  approval. In sprint 1 nothing is merged before the shared review.
+- Merge only when the checks are green.
+- Never commit `.env` files, passwords, keys, connection strings, or real footage of passengers. Commit a
+  `.env.example` with the names only.
 
-- JavaScript, React, Vite, Axios and Tailwind are set by the course brief. Don't swap them.
-- Event types, levels, statuses and cameras live only in `frontend/src/config/events.js`.
+## Client
+
+- JavaScript, React, Vite, Axios and Tailwind are set by the course. No TypeScript.
+- Event types, levels, statuses and cameras live only in `client/src/config/events.js`.
 - `httpBackend.js` and `mockBackend.js` expose the same functions and must both match `docs/API.md`.
 - UI text is English. Alert colors mean severity only.
-- Before calling work done, run in `frontend/`: `npm test`, `npm run lint`, `npm run build`.
+- Before calling work done, run in `client/`: `npm test`, `npm run lint`, `npm run build`.
 
-## Backend
+## Server
 
-The backend team writes this section: how to run it, how to test it, and its conventions.
+The server team writes this section: how to run it, how to test it, and its conventions.

@@ -7,19 +7,20 @@ Control-center dashboard for AI-detected events on public buses. HIT two-semeste
 Needs Node.js 22.12 or newer.
 
 ```powershell
-cd frontend
+cd client
 npm install
 npm run dev
 ```
 
-Opens on http://localhost:5173 with simulated alerts, no backend needed.
+Opens on http://localhost:5173 with simulated alerts, no server needed.
 
-To use the real backend, create `frontend/.env.local` with `VITE_USE_MOCKS=false` and restart.
+To use the real server, copy `client/.env.example` to `client/.env`, set `VITE_USE_MOCKS=false` and restart.
 
 Other commands: `npm test`, `npm run lint`, `npm run build`.
 
 ## Docs
 
 - [Project brief](docs/PROJECT.md)
+- [Sprint 1](docs/SPRINT1.md)
 - [API contract proposal](docs/API.md)
 - [How the two sides work together](AGENTS.md)

@@ -1,5 +1,5 @@
 // The single source of truth for what the UI knows about events.
-// PROVISIONAL: these event types are our guess. Replace them with the list in Sprint1.pdf.
+// PROVISIONAL: these event types are our guess. Sprint 1 does not list any, so confirm them with Netanel.
 export const EVENT_TYPES = {
   passenger_fall: 'Passenger fall',
   violence: 'Violence on board',
