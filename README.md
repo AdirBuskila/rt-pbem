@@ -22,3 +22,4 @@ Other commands: `npm test`, `npm run lint`, `npm run build`.
 
 - [Project brief](docs/PROJECT.md)
 - [API contract proposal](docs/API.md)
+- [How the two sides work together](AGENTS.md)
