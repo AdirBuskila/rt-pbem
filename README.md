@@ -25,7 +25,7 @@ flowchart LR
 | Part | Folder | Status |
 | --- | --- | --- |
 | Control center | `client/` | Works on simulated data: live alerts, search and filters, alert details, bus and camera status |
-| Server | `server/` | Not started. Sprint 1 task |
+| Server | `server/` | Sprint 1 done: `GET /api/hello` returns `Hello Bus Project` |
 | AI process | | Not started. Comes after sprint 1 |
 
 The full checklist is in [Sprint 1](docs/SPRINT1.md).

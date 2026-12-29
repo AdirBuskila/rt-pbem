@@ -7,7 +7,7 @@ other side doesn't know it.
 ## Who owns what
 
 - `client/`: Adir and Yuri. React site.
-- `server/`: Ido, Arik and Amit. Node.js with Express. Not created yet.
+- `server/`: Ido, Arik and Amit. Node.js with Express.
 - The AI runs as a separate Python process. No AI work in sprint 1.
 - `docs/API.md`: both sides. It is the contract between them.
 
@@ -59,4 +59,9 @@ Set by Netanel in sprint 1:
 
 ## Server
 
-The server team writes this section: how to run it, how to test it, and its conventions.
+- Node.js 22.12 or newer, Express 5, JavaScript with `import` syntax. No TypeScript.
+- Run it from `server/`: `npm install` once, then `npm run dev` (restarts on every save) or `npm start`.
+- It listens on http://localhost:3000. To change the port, copy `server/.env.example` to `server/.env` and set `PORT`.
+- Routes live in `server/index.js` and must match `docs/API.md`.
+- Test by hand with Postman: `GET http://localhost:3000/api/hello` returns `{ "message": "Hello Bus Project" }`
+  with status 200. No automated tests yet.

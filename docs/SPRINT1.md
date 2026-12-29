@@ -18,10 +18,10 @@ Our checklist, summarized from Netanel's Sprint1.pdf.
 
 ## Server
 
-- [ ] `server` folder with an npm project that uses `import`
-- [ ] Express server returning `Hello Bus Project` from `GET /api/hello`
-- [ ] Test it with Postman
-- [ ] Learn: what Node.js and Express are
+- [x] `server` folder with an npm project that uses `import`
+- [x] Express server returning `Hello Bus Project` from `GET /api/hello`
+- [x] Test it with Postman
+- [x] Learn: what Node.js and Express are
 
 ## AI
 
