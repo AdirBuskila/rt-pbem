@@ -1,50 +1,25 @@
-const MAX_DELAY_MS = 15000
+import { io } from 'socket.io-client'
 
-export const retryDelay = (attempt) => Math.min(1000 * 2 ** attempt, MAX_DELAY_MS)
+// Opens a Socket.IO connection that reconnects by itself. Returns a function that closes it for good.
+export function openLiveSocket(url, { onEvent, onBus, onStatus, onConnect }) {
+  const socket = io(url, { reconnectionDelayMax: 15000 })
 
-// Opens a WebSocket that reconnects by itself. Returns a function that closes it for good.
-export function openLiveSocket(url, { onMessage, onStatus, onReconnect }) {
-  let socket
-  let timer
-  let attempt = 0
-  let stopped = false
-  let hadFailure = false
+  onStatus('connecting')
+  socket.on('connect', () => {
+    onStatus('live')
+    onConnect()
+  })
+  socket.on('connect_error', () => onStatus('offline'))
+  socket.on('disconnect', (reason) => {
+    if (reason === 'io client disconnect') return // we closed it ourselves
+    onStatus('offline')
+    // The one case where Socket.IO does not retry by itself: the server closed the connection on purpose.
+    if (reason === 'io server disconnect') socket.connect()
+  })
 
-  const open = () => {
-    onStatus('connecting')
-    socket = new WebSocket(url)
-    socket.onopen = () => {
-      if (stopped) return
-      // Also true when the server was down at page load and this is the first success.
-      const recovered = hadFailure
-      attempt = 0
-      hadFailure = false
-      onStatus('live')
-      if (recovered) onReconnect()
-    }
-    socket.onmessage = ({ data }) => {
-      if (stopped) return
-      let message
-      try {
-        message = JSON.parse(data)
-      } catch {
-        console.warn('Ignored a live message that is not valid JSON')
-        return
-      }
-      onMessage(message)
-    }
-    socket.onclose = () => {
-      if (stopped) return
-      hadFailure = true
-      onStatus('offline')
-      timer = setTimeout(open, retryDelay(attempt++))
-    }
-  }
+  socket.on('event:new', onEvent)
+  socket.on('event:updated', onEvent)
+  socket.on('bus:updated', onBus)
 
-  open()
-  return () => {
-    stopped = true
-    clearTimeout(timer)
-    socket.close()
-  }
+  return () => socket.disconnect()
 }

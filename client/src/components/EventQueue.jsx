@@ -80,13 +80,13 @@ export default function EventQueue({ events, loading, failed, now, selectedId, o
                   <span className={`block truncate ${event.status === 'new' ? 'font-semibold' : ''}`}>
                     {labelFor(EVENT_TYPES, event.type)}
                   </span>
-                  <span className="block truncate text-sm text-muted">{event.location?.label}</span>
+                  <span className="block truncate text-sm text-muted">
+                    {[timeAgo(event.detectedAt, now), event.location?.label].filter(Boolean).join(', ')}
+                  </span>
                 </span>
                 <span className="flex flex-col items-end gap-1 text-sm">
                   <LevelTag level={event.level} />
-                  <span className="text-muted">
-                    {event.status === 'new' ? timeAgo(event.detectedAt, now) : labelFor(STATUSES, event.status)}
-                  </span>
+                  <span className="text-muted">{labelFor(STATUSES, event.status)}</span>
                 </span>
               </button>
             </li>

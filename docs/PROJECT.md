@@ -11,12 +11,12 @@ Moodle still lists the course under the old name, "AI Trafficjam Optimizer". The
 Cameras in and around a bus are analysed on the bus. Selected events become structured alerts with an
 image or short clip, and reach a control center in real time so an operator can respond.
 
-Camera video -> Python AI process (OpenCV + YOLO) -> Node.js server -> WebSocket -> React site
+Camera video -> Python AI process (OpenCV + YOLO) -> Node.js server + MongoDB -> Socket.IO -> React site
 
 ## Stack
 
-- Client: React, Vite, JavaScript only, Axios, Tailwind / CSS
-- Server: Node.js with Express, using `import` syntax. MongoDB comes from the project page
+- Client: React, Vite, JavaScript only, Axios, Socket.IO, Tailwind / CSS
+- Server: Node.js with Express, using `import` syntax. Sprint 2 adds MongoDB Atlas, Mongoose and Socket.IO
 - AI: a separate Python process with OpenCV and YOLO. Edge device: NVIDIA Jetson Orin Nano or an alternative
 - Tools: Postman, GitHub, VS Code
 

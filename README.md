@@ -28,7 +28,7 @@ flowchart LR
 | Server | `server/` | Not started. Sprint 1 task |
 | AI process | | Not started. Comes after sprint 1 |
 
-The full checklist is in [Sprint 1](docs/SPRINT1.md).
+The current checklist is in [Sprint 2](docs/SPRINT2.md).
 
 ## Run the control center
 
@@ -74,6 +74,6 @@ Using a coding agent? Have it read [AGENTS.md](AGENTS.md) first.
 ## Docs
 
 - [Project brief](docs/PROJECT.md): goals, stack, deliverables and open questions
-- [Sprint 1](docs/SPRINT1.md): tasks and progress
+- [Sprint 1](docs/SPRINT1.md) and [Sprint 2](docs/SPRINT2.md): tasks and progress
 - [API contract](docs/API.md): what the client and server send each other. A proposal until the server team agrees
 - [Team and agent rules](AGENTS.md): ownership, branches and how to change the contract

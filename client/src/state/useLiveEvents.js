@@ -17,16 +17,11 @@ export function useLiveEvents() {
   useEffect(() => {
     load()
     return backend.connect({
-      onMessage: ({ type, data }) => {
-        if (type === 'event.created' || type === 'event.updated') {
-          dispatch({ type: 'eventReceived', event: data })
-        } else if (type === 'bus.updated') {
-          dispatch({ type: 'busReceived', bus: data })
-        }
-      },
+      onEvent: (event) => dispatch({ type: 'eventReceived', event }),
+      onBus: (bus) => dispatch({ type: 'busReceived', bus }),
       onStatus: (status) => dispatch({ type: 'connection', status }),
-      // Alerts raised while we were offline were never pushed to us, so fetch them.
-      onReconnect: load,
+      // Alerts raised while we were not connected were never pushed to us, so fetch them.
+      onConnect: load,
     })
   }, [load])
 

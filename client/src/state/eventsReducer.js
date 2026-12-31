@@ -8,7 +8,7 @@ export const initialState = {
   connection: 'connecting',
 }
 
-// REST responses and WebSocket messages can arrive out of order, so an older copy never wins.
+// REST responses and Socket.IO messages can arrive out of order, so an older copy never wins.
 function mergeNewest(current, incoming) {
   const next = { ...current }
   for (const item of incoming) {

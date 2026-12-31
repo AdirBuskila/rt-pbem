@@ -51,7 +51,7 @@ export function createMockBackend({ intervalMs = 20000 } = {}) {
         confidence,
         box: { x, y, width, height },
       })),
-      snapshotUrl: null,
+      image_url: '/demo-snapshot.svg',
       detectedAt,
       updatedAt: detectedAt,
     }
@@ -76,12 +76,11 @@ export function createMockBackend({ intervalMs = 20000 } = {}) {
       events.set(id, updated)
       return updated
     },
-    connect: ({ onMessage, onStatus }) => {
+    connect: ({ onEvent, onStatus }) => {
       onStatus('live')
       const timer = setInterval(() => {
         const bus = pick(buses.filter((b) => b.online))
-        const data = addEvent(pick(SCENARIOS), bus, pick(PLACES), new Date().toISOString())
-        onMessage({ type: 'event.created', data })
+        onEvent(addEvent(pick(SCENARIOS), bus, pick(PLACES), new Date().toISOString()))
       }, intervalMs)
       return () => clearInterval(timer)
     },
