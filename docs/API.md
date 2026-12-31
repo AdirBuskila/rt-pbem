@@ -7,11 +7,12 @@ Base URL in development: `http://localhost:3000`. All times are ISO 8601 in UTC.
 | --- | --- | --- | --- |
 | GET | `/api/hello` | | the message `Hello Bus Project` |
 | GET | `/api/events` | | array of Event |
+| POST | `/api/events` | new event, see below | `201` and the saved Event |
 | PATCH | `/api/events/{id}` | `{ "status": "acknowledged" }` | the updated Event |
-| GET | `/api/buses` | | array of Bus |
-| WS | `/ws/events` | | messages, see below |
+| GET | `/api/buses` | | array of Bus. Not a sprint 2 task: until it exists, `404` is fine |
 
-The server must allow CORS from `http://localhost:5173`.
+Live updates use Socket.IO on the same address, see below.
+The server must allow CORS from `http://localhost:5173`, for Express and for Socket.IO separately.
 
 ## Event
 
@@ -29,7 +30,7 @@ The server must allow CORS from `http://localhost:5173`.
   "detections": [
     { "label": "person", "confidence": 0.91, "box": { "x": 0.34, "y": 0.55, "width": 0.36, "height": 0.28 } }
   ],
-  "snapshotUrl": "http://localhost:3000/media/665f1c.jpg",
+  "image_url": "https://images.example.com/665f1c.jpg",
   "detectedAt": "2026-12-23T17:20:00Z",
   "updatedAt": "2026-12-23T17:20:00Z"
 }
@@ -39,8 +40,31 @@ The server must allow CORS from `http://localhost:5173`.
 - `status`: `new`, `acknowledged`, `resolved`, `false_alarm`
 - `box`: top-left corner and size, as fractions (0 to 1) of the image. In YOLO terms this is `xywhn`
   with the corner instead of the center.
-- `snapshotUrl` may be `null`.
+- `id`: MongoDB calls it `_id`. The server must send it as `id`.
+- `image_url`: required, set by Netanel in sprint 2. The address of the image in the external image service.
+- `camera`, `confidence` and `detections` are optional.
 - `updatedAt` must change on every update. The dashboard uses it to ignore late, older copies.
+  Mongoose does this with `timestamps: true`.
+
+## Creating an event
+
+`POST /api/events`. This body also works as a dummy event in Postman:
+
+```json
+{
+  "type": "passenger_fall",
+  "level": "critical",
+  "busId": "71-318",
+  "line": "26",
+  "location": { "label": "Sokolov St, Holon" },
+  "image_url": "https://images.example.com/665f1c.jpg"
+}
+```
+
+- All six fields are required. If one is missing, nothing is saved and the server answers `400` with
+  `{ "message": "image_url is required" }`.
+- May also be sent: `camera`, `confidence`, `detections`, and `detectedAt` (default: now).
+- The server sets `id`, `status` (`new`) and `updatedAt`.
 
 ## Bus
 
@@ -48,11 +72,17 @@ The server must allow CORS from `http://localhost:5173`.
 { "id": "71-318", "line": "26", "online": true, "camerasOnline": 4, "camerasTotal": 4, "updatedAt": "2026-12-23T17:20:00Z" }
 ```
 
-## WebSocket messages
+## Live updates (Socket.IO)
 
-`{ "type": "event.created" | "event.updated" | "bus.updated", "data": <Event or Bus> }`
+Use the `socket.io` package on the server, version 4, with its default path and namespace.
+The server sends to every connected client, including the one that made the change:
 
-This is a plain WebSocket: use the `ws` package on the server. Socket.IO speaks a different protocol and will
-not connect.
+| Message | Sent after | Data |
+| --- | --- | --- |
+| `event:new` | `POST /api/events` saved an event | the full Event |
+| `event:updated` | `PATCH /api/events/{id}` saved a change | the full Event |
+| `bus:updated` | a bus changed. Not a sprint 2 task | the full Bus |
 
-The dashboard reconnects by itself and calls the GET endpoints again after a drop.
+The data is the object itself, with the same fields as in the GET response.
+
+The dashboard reconnects by itself and calls the GET endpoints again on every connect.
